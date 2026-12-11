@@ -6848,3 +6848,12 @@ body:not(.elite-page) .story h2 em {
 .work-photos-grid li{position:relative;overflow:hidden;aspect-ratio:var(--crop);border-radius:1rem;background:#f2e9e9}
 .work-photos-grid img{position:absolute;display:block;width:var(--image-width);max-width:none;height:auto;left:var(--image-left);top:var(--image-top)}
 @media(max-width:650px){.work-photos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-photos-grid li:first-child{grid-column:1/-1}}
+summary h3{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
+.sub-prices h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:0}
+.pack-list{margin-top:26px;border-top:1px solid var(--line)}
+.pack-row{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0;flex-wrap:wrap}
+.pack-row h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0}
+.pack-row .pack-unit{font-size:13px;color:var(--muted)}
+.pack-row a{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+.pack-row a .icon{width:18px;height:18px}
+@media(max-width:700px){.sub-prices h3{font-size:28px}.pack-row h3{font-size:23px}}
