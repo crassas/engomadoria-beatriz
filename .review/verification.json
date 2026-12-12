@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-12T12:01:16.210Z",
+  "checkedAt": "2026-12-12T12:08:49.801Z",
   "checks": [
     {
       "name": "all local image files exist on disk",
@@ -11,7 +11,7 @@
     },
     {
       "name": "390: opening has no WCAG A/AA violations",
-      "passed": false
+      "passed": true
     },
     {
       "name": "1440: brief opening leaves the page immediately usable",
@@ -19,7 +19,7 @@
     },
     {
       "name": "1440: opening has no WCAG A/AA violations",
-      "passed": false
+      "passed": true
     },
     {
       "name": "intro: immediate entry works",
@@ -99,7 +99,7 @@
     },
     {
       "name": "320: no WCAG A/AA violations",
-      "passed": false
+      "passed": true
     },
     {
       "name": "320: rotating message 2 is accessible",
@@ -191,7 +191,7 @@
     },
     {
       "name": "360: no WCAG A/AA violations",
-      "passed": false
+      "passed": true
     },
     {
       "name": "360: rotating message 2 is accessible",
@@ -283,7 +283,7 @@
     },
     {
       "name": "390: no WCAG A/AA violations",
-      "passed": false
+      "passed": true
     },
     {
       "name": "390: rotating message 2 is accessible",
@@ -367,7 +367,7 @@
     },
     {
       "name": "768: no WCAG A/AA violations",
-      "passed": false
+      "passed": true
     },
     {
       "name": "768: rotating message 2 is accessible",
@@ -451,7 +451,7 @@
     },
     {
       "name": "1440: no WCAG A/AA violations",
-      "passed": false
+      "passed": true
     },
     {
       "name": "1440: rotating message 2 is accessible",
@@ -554,20 +554,5 @@
       "passed": true
     }
   ],
-  "errors": [
-    "390: opening has no WCAG A/AA violations",
-    "390: opening color-contrast: .story-copy > .eyebrow, .story-copy > h2, .story-copy > h2 > em, .story-copy > p:nth-child(4), .story-copy > .text-link",
-    "1440: opening has no WCAG A/AA violations",
-    "1440: opening color-contrast: .story-copy > .eyebrow, .story-copy > h2, .story-copy > h2 > em, .story-copy > p:nth-child(4), .story-copy > .text-link",
-    "320: no WCAG A/AA violations",
-    "320: color-contrast: .story-copy > .eyebrow, .story-copy > h2, .story-copy > h2 > em, .story-copy > p:nth-child(4), .story-copy > .text-link",
-    "360: no WCAG A/AA violations",
-    "360: color-contrast: .story-copy > .eyebrow, .story-copy > h2, .story-copy > h2 > em, .story-copy > p:nth-child(4), .story-copy > .text-link",
-    "390: no WCAG A/AA violations",
-    "390: color-contrast: .story-copy > .eyebrow, .story-copy > h2, .story-copy > h2 > em, .story-copy > p:nth-child(4), .story-copy > .text-link",
-    "768: no WCAG A/AA violations",
-    "768: color-contrast: .story-copy > .eyebrow, .story-copy > h2, .story-copy > h2 > em, .story-copy > p:nth-child(4), .story-copy > .text-link",
-    "1440: no WCAG A/AA violations",
-    "1440: color-contrast: .story-copy > .eyebrow, .story-copy > h2, .story-copy > h2 > em, .story-copy > p:nth-child(4), .story-copy > .text-link"
-  ]
+  "errors": []
 }
