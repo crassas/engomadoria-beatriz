@@ -6857,3 +6857,11 @@ summary h3{margin:0;font-size:inherit;font-weight:inherit;line-height:inherit}
 .pack-row a{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
 .pack-row a .icon{width:18px;height:18px}
 @media(max-width:700px){.sub-prices h3{font-size:28px}.pack-row h3{font-size:23px}}
+
+/* Contraste AA (gate 12/12/2026): pack-unit sobre fundo rosa claro e story sobre fundo escuro. */
+body:not(.elite-page) .pack-row .pack-unit{color:#4a2f3d!important}
+body:not(.elite-page) .story .story-copy .eyebrow,
+body:not(.elite-page) .story .story-copy h2,
+body:not(.elite-page) .story .story-copy h2 em,
+body:not(.elite-page) .story .story-copy p,
+body:not(.elite-page) .story .story-copy .text-link{color:#ffffff!important}
