@@ -347,4 +347,10 @@ ${b.packs.map(p=>`- ${p.pieces} peças: ${p.price} €`).join('\n')}
 - [Contactos](${b.url}contactos/)
 - [Termos](${b.url}termos/)
 `);
+// Resultados do site: o mesmo contador de visitas e contactos em todas as páginas públicas.
+fs.copyFileSync('src/resultados.js','docs/assets/resultados.js');
+for(const file of fs.readdirSync('docs',{recursive:true}).filter(f=>f.endsWith('.html'))){
+  const path='docs/'+file,html=fs.readFileSync(path,'utf8');
+  if(!html.includes('/assets/resultados.js'))fs.writeFileSync(path,html.replace('</body>','<script src="/assets/resultados.js?v='+revision+'" defer></script></body>'));
+}
 console.log(`Built ${subpages.length+2} static pages, bundled Motion, sitemap and llms.txt.`);
