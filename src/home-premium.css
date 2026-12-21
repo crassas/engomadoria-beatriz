@@ -317,3 +317,55 @@ html:not(.js) .pack-options,html:not(.js) .pack-order,html:not(.js) .banner-cont
 }
 
 .partner-elite-logo-card{background:#082e45;color:#fff}
+
+/* Beatriz × Elite — the same quiet, softly rounded controls, in Beatriz rose.
+   Keep the existing editorial layout, type, content and action destinations. */
+:root{
+  --paper:#fffbfc;
+  --blush:#f5e6ec;
+  --cool:#f3e9ee;
+  --accent:#96365e;
+  --accent-strong:#792647;
+  --rose-button:#dfa9c1;
+  --rose-button-hover:#d599b5;
+  --rose-button-pressed:#ca89a7;
+  --rose-ink:#492339;
+  --surface-radius:10px;
+}
+.banner-viewport{border-radius:var(--surface-radius)}
+.option-three-ticket{border-radius:6px}
+.button,.velvet-btn{
+  border-radius:var(--surface-radius);
+  background:var(--rose-button);
+  color:var(--rose-ink);
+}
+.button:hover,.velvet-btn:hover{background:var(--rose-button-hover)}
+.button:active,.velvet-btn:active{background:var(--rose-button-pressed);transform:translateY(1px)}
+.header-cta{border-radius:999px}
+.button-outline{background:var(--paper);color:var(--ink);border:2px solid currentColor}
+.button-outline:hover{background:var(--cool)}
+.button-outline:active{background:var(--blush)}
+.banner-hours,.pack-order,.request-card,.hours{border-radius:var(--surface-radius)}
+.service-shortcuts a,.service-row,.faq-list details,.pack-option{border-radius:var(--surface-radius)}
+.service-shortcuts a{background:var(--cool);border-bottom:0}
+.service-shortcuts a:hover,.service-row:hover{background:#efd7e3}
+.pack-option{background:#f1dce6;color:var(--ink)}
+.pack-option:hover{background:#e8c9d8}
+.pack-option.selected,.pack-option.selected:hover{background:var(--accent);color:var(--white)}
+.pack-option:active{transform:translateY(1px)}
+.request-card select,.request-card input,.request-card textarea,.message-preview{border-radius:8px}
+.partner-elite-panel{border-radius:var(--surface-radius);overflow:hidden}
+.partner-elite-v2-footer>span{padding:10px 15px;min-height:44px;background:#cce6fb;color:#10374f;border-radius:8px;text-decoration:none}
+.partner-elite-panel:hover .partner-elite-v2-footer>span{background:#acd6f5}
+.story-experience{border-radius:var(--surface-radius)}
+.work-photos-grid li{border-radius:6px}
+@media(max-width:700px){
+ .menu-toggle{background:var(--cool);border-radius:var(--surface-radius)}
+ .mobile-dock a{border-radius:var(--surface-radius)}
+ .mobile-dock a:last-child{background:var(--rose-button);color:var(--rose-ink)}
+ .mobile-dock a:last-child:hover{background:var(--rose-button-hover)}
+ .header-cta{border-radius:999px}
+}
+@media(prefers-reduced-motion:reduce){
+ .button:active,.velvet-btn:active,.pack-option:active{transform:none}
+}
