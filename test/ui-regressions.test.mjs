@@ -43,7 +43,7 @@ test('pack choices, Escape and the partner quote bar', async (t) => {
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({headless: true});
+  const browser = await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH,args:['--no-sandbox']}:{})});
   t.after(async () => {
     await browser.close();
     server.close();
