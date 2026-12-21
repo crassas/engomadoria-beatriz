@@ -2,17 +2,11 @@ import {animate,inView} from 'motion';
 import {business,wa,packMessage} from './data.mjs';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
-const intro=document.querySelector('.intro');
-const introVideo=document.querySelector('#intro-video');
-let leaving=false;
-const finishIntro=()=>{if(leaving)return;leaving=true;introVideo?.pause();intro?.classList.add('intro-leaving');const reveal=()=>{document.body.classList.add('intro-done');intro?.remove();const bannerEl=document.querySelector('.banner');if(bannerEl&&!reduced){bannerEl.classList.add('banner-hook');setTimeout(()=>bannerEl.classList.remove('banner-hook'),1000)}};if(reduced)reveal();else setTimeout(reveal,180)};
-if(reduced)finishIntro();else if(intro){introVideo?.play().catch(()=>{});setTimeout(finishIntro,6500)}
-
 const menu=document.querySelector('.menu-toggle');const mobile=document.querySelector('#mobile-menu');
 const closeMenu=()=>{if(!menu||!mobile)return;mobile.hidden=true;menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menu');document.body.classList.remove('menu-open')};
 menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');mobile.hidden=!open;document.body.classList.toggle('menu-open',open)});
 mobile?.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key!=='Escape'||menu?.getAttribute('aria-expanded')!=='true')return;closeMenu();menu.focus()});matchMedia('(min-width: 901px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||menu?.getAttribute('aria-expanded')!=='true')return;closeMenu();menu.focus()});matchMedia('(min-width: 1001px)').addEventListener('change',e=>{if(e.matches)closeMenu()});
 const select=document.querySelector('#service-select');const packSelect=document.querySelector('#request-pack');const quantity=document.querySelector('#request-quantity');const notes=document.querySelector('#request-notes');
 let selectedPack=business.packs.find(p=>p.pieces===60);
 const updateMessage=()=>{if(!select)return;const type=select.value;document.querySelector('#request-pack-field').hidden=type!=='pack';document.querySelector('#request-al-field').hidden=type!=='al';let message;
@@ -26,7 +20,7 @@ document.querySelector('#message-preview').textContent=message;document.querySel
 document.querySelector('#request-form')?.addEventListener('submit',e=>{e.preventDefault();updateMessage();document.querySelector('#request-whatsapp').click()});
 document.querySelectorAll('.pack-option').forEach(button=>button.addEventListener('click',()=>{selectedPack=business.packs.find(p=>p.pieces===Number(button.dataset.pieces));document.querySelectorAll('.pack-option').forEach(b=>{const active=b===button;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});const summary=`${selectedPack.pieces} peças · ${selectedPack.price} €`;document.querySelector('#pack-summary').textContent=summary;document.querySelector('#pack-status').textContent=`Pack seleccionado: ${summary}`;document.querySelector('#pack-whatsapp').href=wa(packMessage(selectedPack));packSelect.value=String(selectedPack.pieces);select.value='pack';updateMessage();if(!reduced)animate('#pack-summary',{opacity:[.3,1],y:[5,0]},{duration:.3})}));
 document.querySelectorAll('[data-intent]').forEach(link=>link.addEventListener('click',()=>{select.value=link.dataset.intent;updateMessage()}));
-if(!reduced){inView('.section-heading,.story-copy,.al-copy,.request-grid>div,.faq>div:first-child,.contact-grid>div:first-child',el=>{animate(el,{opacity:[.25,1],y:[20,0]},{duration:.7,ease:[.2,.8,.2,1]})},{amount:.12})}
+if(!reduced){inView('.section-heading h2,.section-heading>p,.story-copy h2,.story-copy>p,.al-copy h2,.al-copy>p,.request-grid h2,.request-grid>div>p,.faq h2,.contact-grid h2,.contact-phone,.partner-intro h2,.partner-intro-copy,.work-photos h2',el=>{animate(el,{opacity:[.25,1],y:[20,0]},{duration:.7,ease:[.2,.8,.2,1]})},{amount:.12})}
 // Transição experimental Beatriz -> Grupo Elite Limpeza.
 const partnerPanel=document.querySelector('.partner-elite-panel');
 let partnerTransitionActive=false;
@@ -90,44 +84,27 @@ if(bannerShell){
   const pauseBtn=bannerShell.querySelector('[data-banner-pause]');
   const counter=bannerShell.querySelector('[data-banner-current]');
   const status=bannerShell.querySelector('[data-banner-status]');
-  const titles=['A sua roupa, tratada como merece.','Roupa cuidada, pronta a vestir.','A loja da Praça das Flores.','Parceiros com a roupa sempre impecável.'];
+  const titles=['Engomadoria no Porto','Roupa cuidada, pronta a vestir.','A loja da Praça das Flores.','Roupa para empresas'];
   let current=0;let playing=false;let timer=null;
   const stopTimer=()=>{if(timer){clearInterval(timer);timer=null}};
   const startTimer=()=>{stopTimer();if(playing&&!reduced)timer=setInterval(()=>show((current+1)%slides.length,false),7000)};
-  // Faixa «Como funciona» (explainer passo-a-passo, ror-fly-880547, só com dados reais do site):
-  // Recolha → Engomar → Entrega. Sem fotos, sem áudio, sem partículas. Acesa um passo de cada vez,
-  // em ciclo de ~7s como a rotação; pára com o banner e fica toda visível sem movimento reduzido.
-  const shell=bannerShell.querySelector('.banner-shell');
-  const controls=bannerShell.querySelector('.banner-controls');
-  const processEl=document.createElement('div');
-  processEl.className='banner-process';
-  processEl.innerHTML='<ol aria-label="Como funciona: recolha, engomar, entrega"><li><span class="banner-process__num" aria-hidden="true">1</span><span class="banner-process__text"><b>Recolha</b><span>A partir de 25 peças · Grande Porto</span></span></li><li><span class="banner-process__num" aria-hidden="true">2</span><span class="banner-process__text"><b>Engomar</b><span>Roupa tratada caso a caso</span></span></li><li><span class="banner-process__num" aria-hidden="true">3</span><span class="banner-process__text"><b>Entrega</b><span>Até 72h</span></span></li></ol>';
-  if(shell&&controls)controls.insertAdjacentElement('afterend',processEl);
-  const processSteps=Array.from(processEl.querySelectorAll('li'));
-  let processTimer=null;let processStep=0;
-  const showAllSteps=()=>processSteps.forEach(s=>s.classList.add('is-on'));
-  const stopProcess=(showAll=true)=>{if(processTimer){clearInterval(processTimer);processTimer=null}if(showAll)showAllSteps()};
-  const startProcess=()=>{if(reduced){showAllSteps();return}stopProcess(false);processStep=0;processSteps.forEach((s,i)=>s.classList.toggle('is-on',i===0));processTimer=setInterval(()=>{processStep=(processStep+1)%processSteps.length;processSteps.forEach((s,i)=>s.classList.toggle('is-on',i===processStep))},2300)};
-  if(reduced)showAllSteps();
   const show=(index,manual)=>{
     current=((index%slides.length)+slides.length)%slides.length;
     slides.forEach((s,i)=>s.classList.toggle('is-active',i===current));
     dots.forEach((d,i)=>{d.classList.toggle('is-active',i===current);if(i===current)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});
     if(counter)counter.textContent=String(current+1);
     if(status)status.textContent=`Publicidade ${current+1} de 4: ${titles[current]}`;
-    if(manual){playing=false;if(pauseBtn)pauseBtn.textContent='Retomar';stopTimer();stopProcess()}
+    if(manual){playing=false;if(pauseBtn)pauseBtn.textContent='Reproduzir';stopTimer()}
   };
   prevBtn?.addEventListener('click',()=>show(current-1,true));
   nextBtn?.addEventListener('click',()=>show(current+1,true));
   dots.forEach((d,i)=>d.addEventListener('click',()=>show(i,true)));
-  pauseBtn?.addEventListener('click',()=>{playing=!playing;pauseBtn.textContent=playing?'Pausar':'Retomar';if(playing){startTimer();startProcess()}else{stopTimer();stopProcess()}});
+  pauseBtn?.addEventListener('click',()=>{playing=!playing;pauseBtn.textContent=playing?'Pausar':'Reproduzir';if(playing)startTimer();else stopTimer()});
   const viewport=bannerShell.querySelector('.banner-viewport');
-  viewport?.addEventListener('mouseenter',()=>{stopTimer();stopProcess(false)});
-  viewport?.addEventListener('mouseleave',()=>{if(playing){startTimer();startProcess()}});
-  viewport?.addEventListener('focusin',()=>{stopTimer();stopProcess(false)});
-  viewport?.addEventListener('focusout',()=>{if(playing){startTimer();startProcess()}});
-  if(pauseBtn)pauseBtn.textContent=playing?'Pausar':'Retomar';
-  show(0,false);if(playing){startTimer();startProcess()}else{showAllSteps()}
-  // Hook de 1s (ishaaqahamed-107563): se não há intro a tapar o banner, o título entra já nítido.
-  if(!intro||document.body.classList.contains('intro-done')){bannerShell.classList.add('banner-hook');setTimeout(()=>bannerShell.classList.remove('banner-hook'),1000)}
+  viewport?.addEventListener('mouseenter',()=>{stopTimer()});
+  viewport?.addEventListener('mouseleave',()=>{if(playing)startTimer()});
+  viewport?.addEventListener('focusin',()=>{stopTimer()});
+  viewport?.addEventListener('focusout',()=>{if(playing)startTimer()});
+  if(pauseBtn)pauseBtn.textContent=playing?'Pausar':'Reproduzir';
+  show(0,false);if(reduced&&pauseBtn)pauseBtn.hidden=true;
 }

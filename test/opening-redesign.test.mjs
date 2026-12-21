@@ -7,14 +7,15 @@ const build = fs.readFileSync('scripts/build.mjs', 'utf8');
 
 test('a entrada é breve e nunca bloqueia a navegação', () => {
   assert.doesNotMatch(script, /inert\s*=\s*true/);
-  assert.match(script, /setTimeout\(finishIntro,420\)/);
+  assert.doesNotMatch(build, /<div class="intro intro-flow"/);
   assert.match(build, /aria-hidden="true"/);
 });
 
 test('o hero orienta logo para os três serviços principais', () => {
-  assert.match(build, /A sua roupa,<br>tratada como merece\./);
+  assert.match(build, /Engomadoria<br>no Porto/);
   assert.match(build, /option-three-media/);
   assert.match(build, /Cuidado em<br>cada dobra/);
+  assert.match(build, /Horário da loja/);
   assert.match(build, /Packs mensais/);
   assert.match(build, /Alojamento Local/);
   assert.match(build, /Peças especiais/);
