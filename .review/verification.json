@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T09:22:45.364Z",
+  "checkedAt": "2026-12-22T10:27:41.303Z",
   "checks": [
     {
       "name": "all local image files exist on disk",
@@ -574,7 +574,7 @@
       "passed": true
     },
     {
-      "name": "390: four packs form two rows of two",
+      "name": "390: four packs sit side by side and stay easy to tap",
       "passed": true
     },
     {
@@ -607,6 +607,42 @@
     },
     {
       "name": "no JavaScript: every pack has a direct WhatsApp link",
+      "passed": true
+    },
+    {
+      "name": "films: the first one plays, silent",
+      "passed": true
+    },
+    {
+      "name": "films: a name jumps to its film",
+      "passed": true
+    },
+    {
+      "name": "films: can be stopped",
+      "passed": true
+    },
+    {
+      "name": "films: move on by themselves",
+      "passed": true
+    },
+    {
+      "name": "320: quick bar is centred and compact",
+      "passed": true
+    },
+    {
+      "name": "360: quick bar is centred and compact",
+      "passed": true
+    },
+    {
+      "name": "390: quick bar is centred and compact",
+      "passed": true
+    },
+    {
+      "name": "430: quick bar is centred and compact",
+      "passed": true
+    },
+    {
+      "name": "reduced motion: films wait for the visitor",
       "passed": true
     },
     {
