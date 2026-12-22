@@ -23,9 +23,10 @@ A pedido do João, o site partilha a base do Grupo Elite Limpeza: letra DM Sans,
 
 O filme de abertura saiu: tapava a página cerca de 6 segundos e a carrinha trazia o nome mal escrito. As fotografias de banco usadas na página da Elite foram trocadas por fotografias reais da equipa.
 
-Por confirmar com a D. Beatriz: se a fotografia dos cabides com talões é da loja, e se a carrinha é mesmo a dela.
 
 ## Informação por confirmar
-Morada confirmada: Praça das Flores 42, Porto. O código postal permanece por confirmar. A página não inventa avaliações, disponibilidade, recolha, entrega ou prazos. A estratégia local deve usar a morada real, de forma consistente. O site é indexável sem Google Business; não existe garantia de posição ou de citação por sistemas de IA.
+A fotografia dos cabides está identificada como imagem ilustrativa até a D. Beatriz confirmar se é da loja. Falta também confirmar se a carrinha é a dela.
+
+Morada confirmada: Praça das Flores 42, Porto. Código postal 4300-401, conforme a ficha do Google (22/12/2026). A página não inventa avaliações, disponibilidade, recolha, entrega ou prazos. A estratégia local deve usar a morada real, de forma consistente. O site é indexável sem Google Business; não existe garantia de posição ou de citação por sistemas de IA.
 
 Publicação: GitHub Pages, pasta `docs` da branch `main`.

@@ -1,4 +1,5 @@
 import {business,wa,packMessage} from './data.mjs';
+import {estado} from './horario.mjs';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
@@ -61,3 +62,7 @@ if(road&&!calm){
   new IntersectionObserver(es=>{seen=es[0].isIntersecting;go()},{rootMargin:'100px'}).observe(road);
   addEventListener('scroll',go,{passive:true});addEventListener('resize',go,{passive:true});
 }
+
+// Loja aberta ou fechada, pelo horário habitual.
+const lojas=all('[data-open]'),abrir=()=>{const e=estado();for(const p of lojas){p.textContent=e.texto;p.hidden=!e.texto;p.classList.toggle('is-open',e.aberta)}};
+if(lojas.length){abrir();setInterval(abrir,60000)}

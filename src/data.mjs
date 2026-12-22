@@ -4,6 +4,8 @@ export const business = {
   url: 'https://engomadoriabeatriz.pt/',
   streetAddress: 'Praça das Flores 42',
   city: 'Porto',
+  postalCode: '4300-401',
+  placeId: 'ChIJ9YSMPZBlJA0RUihtCetBBkk',
   phone: '+351923250845',
   displayPhone: '923 250 845',
   packs: [{pieces:20,price:29},{pieces:40,price:49},{pieces:60,price:69},{pieces:80,price:89}],
