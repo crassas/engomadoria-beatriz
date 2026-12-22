@@ -36,7 +36,7 @@ if(select){
   $('#request-form').addEventListener('submit',e=>{e.preventDefault();update();$('#request-whatsapp').click()});
   const choose=p=>{
     all('.pack-option').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.pieces)===p.pieces)));
-    const t=`${p.pieces} peças · ${p.price} €`;$('#pack-summary').textContent=t;const pr=$('#pack-price'),novo=p.price+' €';$('#pack-unit').textContent=(p.price/p.pieces).toFixed(2).replace('.',',')+' € por peça';if(pr.textContent!==novo){pr.textContent=novo;pr.classList.remove('muda');void pr.offsetWidth;pr.classList.add('muda')}$('#pack-status').textContent='Pack selecionado: '+t;
+    const t=`${p.pieces} peças · ${p.price} €`;$('#pack-summary').textContent=t;const pr=$('#pack-price'),novo=String(p.price);$('#pack-what').textContent=p.pieces+' peças engomadas';$('#pack-unit').textContent=(p.price/p.pieces).toFixed(2).replace('.',',')+' € por peça';if(pr.textContent!==novo){pr.textContent=novo;pr.classList.remove('muda');void pr.offsetWidth;pr.classList.add('muda')}$('#pack-status').textContent='Pack selecionado: '+t;
     $('#pack-note').textContent=p.pieces<business.pickupMinimumPieces?`Entregue e levante na loja. A recolha em casa pede pelo menos ${business.pickupMinimumPieces} peças.`:'Pode pedir recolha e entrega. A Beatriz confirma a zona, o dia e o prazo.';
     $('#pack-whatsapp').href=wa(packMessage(p));pack.value=String(p.pieces);select.value='pack';update();
   };
@@ -44,7 +44,7 @@ if(select){
   all('[data-intent]').forEach(a=>a.addEventListener('click',()=>{select.value=a.dataset.intent;update()}));
   const kg=$('#kg'),kgSet=()=>{
     const n=Number(kg.value),ok=Number.isFinite(n)&&n>0&&n<=10000;
-    $('#kg-total').textContent=ok?(n*business.alPricePerKg).toLocaleString('pt-PT',{maximumFractionDigits:2})+' €':'2 €/kg';$('#kg-now').textContent=ok?n.toLocaleString('pt-PT'):'1';
+    $('#kg-total').textContent=ok?(n*business.alPricePerKg).toLocaleString('pt-PT',{maximumFractionDigits:2}):'2';$('#kg-now').textContent=ok?n.toLocaleString('pt-PT'):'1';
     $('#kg-whatsapp').href=wa(alMessage(ok?n:NaN));
   };
   kg.addEventListener('input',kgSet);
