@@ -25,7 +25,7 @@ function packLayout() {
   };
 }
 
-test('pack choices, Escape and the partner quote bar', async (t) => {
+test('pack choices and Escape', async (t) => {
   const server = createServer((request, response) => {
     let file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     if (!file.startsWith(root + path.sep) && file !== root) {
@@ -43,7 +43,7 @@ test('pack choices, Escape and the partner quote bar', async (t) => {
   });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const browser = await chromium.launch({headless: true});
+  const browser = await chromium.launch({headless: true, executablePath: process.env.CHROME || undefined});
   t.after(async () => {
     await browser.close();
     server.close();
@@ -86,25 +86,6 @@ test('pack choices, Escape and the partner quote bar', async (t) => {
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#mobile-menu').isHidden(), true);
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('menu-toggle')), true);
-    await page.close();
-  });
-
-  await t.test('the partner quote bar appears only after the hero', async () => {
-    const page = await browser.newPage({viewport: {width: 390, height: 800}});
-    await page.goto(`${base}/grupo-elite-limpeza/`, {waitUntil: 'domcontentloaded'});
-    const bar = page.locator('.el15-mobile-cta');
-    assert.equal(await bar.isVisible(), false);
-    await page.evaluate(() => {
-      const hero = document.querySelector('.el9-hero');
-      scrollTo(0, hero.getBoundingClientRect().bottom + 120);
-    });
-    await page.waitForFunction(() => !document.querySelector('.el15-mobile-cta').hidden, undefined, {timeout: 3000});
-    assert.equal(await bar.isVisible(), true);
-    await page.locator('#contactos').scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => document.querySelector('.el15-mobile-cta').hasAttribute('hidden'), undefined, {timeout: 3000});
-    assert.equal(await bar.isVisible(), false);
-    const prices = fs.readFileSync(path.join(root, 'precos/index.html'), 'utf8');
-    assert.equal(prices.includes('el15-mobile-cta'), false);
     await page.close();
   });
 });

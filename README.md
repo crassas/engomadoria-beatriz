@@ -18,6 +18,13 @@ Os dados são definidos uma vez em `src/data.mjs` e usados para construir a pág
 
 O GitHub Actions renderiza o filme Remotion e verifica os percursos num navegador real. Guarda o vídeo e as provas em `.review/`.
 
+## Família Beatriz e Elite (22/12/2026)
+A pedido do João, o site partilha a base do Grupo Elite Limpeza: letra DM Sans, azul `#0a2958`, cabeçalho, cartões, passos e barra de contacto. A Beatriz guarda o rosa do logótipo (`#c8174f`), o cabide e os talões cor-de-rosa e azuis que se veem nas fotografias. A página está em `src/pagina.mjs`; estilos em `src/beatriz.css`.
+
+O filme de abertura saiu: tapava a página cerca de 6 segundos e a carrinha trazia o nome mal escrito. As fotografias de banco usadas na página da Elite foram trocadas por fotografias reais da equipa.
+
+Por confirmar com a D. Beatriz: se a fotografia dos cabides com talões é da loja, e se a carrinha é mesmo a dela.
+
 ## Informação por confirmar
 Morada confirmada: Praça das Flores 42, Porto. O código postal permanece por confirmar. A página não inventa avaliações, disponibilidade, recolha, entrega ou prazos. A estratégia local deve usar a morada real, de forma consistente. O site é indexável sem Google Business; não existe garantia de posição ou de citação por sistemas de IA.
 

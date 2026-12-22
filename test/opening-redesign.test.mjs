@@ -2,21 +2,23 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-const script = fs.readFileSync('src/beatriz.js', 'utf8');
+const page = fs.readFileSync('src/pagina.mjs', 'utf8');
+const css = fs.readFileSync('src/beatriz.css', 'utf8');
 const build = fs.readFileSync('scripts/build.mjs', 'utf8');
 
-test('a entrada é breve e nunca bloqueia a navegação', () => {
-  assert.doesNotMatch(script, /inert\s*=\s*true/);
-  assert.match(script, /setTimeout\(finishIntro,420\)/);
-  assert.match(build, /aria-hidden="true"/);
+test('a página abre logo, sem filme a tapar o primeiro ecrã', () => {
+  assert.doesNotMatch(page + build, /class="intro|intro-video/);
+  assert.match(page, /A sua roupa, tratada como merece\./);
 });
 
-test('o hero orienta logo para os três serviços principais', () => {
-  assert.match(build, /A sua roupa,<br>tratada como merece\./);
-  assert.match(build, /option-three-media/);
-  assert.match(build, /Cuidado em<br>cada dobra/);
-  assert.match(build, /Packs mensais/);
-  assert.match(build, /Alojamento Local/);
-  assert.match(build, /Peças especiais/);
-  assert.match(script, /let current=0;let playing=false/);
+test('a Beatriz e a Elite partilham letra e azul, e cada uma guarda a sua cor', () => {
+  assert.match(css, /--navy:#0a2958/);
+  assert.match(css, /--rose:#c8174f/);
+  assert.match(css, /font:17px\/1\.55 DM/);
+  assert.match(css, /\.hero-elite/);
+});
+
+test('sem fotografias de fora nem numeração decorativa', () => {
+  assert.doesNotMatch(page + build, /unsplash|pexels/);
+  assert.doesNotMatch(page, />0[1-9]</);
 });
