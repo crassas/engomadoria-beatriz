@@ -36,11 +36,11 @@ if(select){
   $('#request-form').addEventListener('submit',e=>{e.preventDefault();update();$('#request-whatsapp').click()});
   const choose=p=>{
     all('.pack-option').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.pieces)===p.pieces)));
-    const t=`${p.pieces} peças · ${p.price} €`;$('#pack-summary').textContent=t;$('#pack-status').textContent='Pack selecionado: '+t;
+    const t=`${p.pieces} peças · ${p.price} €`;$('#pack-summary').textContent=t;const pr=$('#pack-price'),novo=p.price+' €';$('#pack-unit').textContent=(p.price/p.pieces).toFixed(2).replace('.',',')+' € por peça';if(pr.textContent!==novo){pr.textContent=novo;pr.classList.remove('muda');void pr.offsetWidth;pr.classList.add('muda')}$('#pack-status').textContent='Pack selecionado: '+t;
     $('#pack-note').textContent=p.pieces<business.pickupMinimumPieces?`Entregue e levante na loja. A recolha em casa pede pelo menos ${business.pickupMinimumPieces} peças.`:'Pode pedir recolha e entrega. A Beatriz confirma a zona, o dia e o prazo.';
     $('#pack-whatsapp').href=wa(packMessage(p));pack.value=String(p.pieces);select.value='pack';update();
   };
-  all('.pack-option').forEach(b=>b.addEventListener('click',()=>{choose(findPack(b.dataset.pieces));const h=b.parentNode;h.classList.remove('swing');void h.offsetWidth;h.classList.add('swing')}));
+  all('.pack-option').forEach(b=>b.addEventListener('click',()=>choose(findPack(b.dataset.pieces))));
   all('[data-intent]').forEach(a=>a.addEventListener('click',()=>{select.value=a.dataset.intent;update()}));
   const kg=$('#kg'),kgSet=()=>{
     const n=Number(kg.value),ok=Number.isFinite(n)&&n>0&&n<=10000;
@@ -66,3 +66,28 @@ if(road&&!calm){
 // Loja aberta ou fechada, pelo horário habitual.
 const lojas=all('[data-open]'),abrir=()=>{const e=estado();for(const p of lojas){p.textContent=e.texto;p.hidden=!e.texto;p.classList.toggle('is-open',e.aberta)}};
 if(lojas.length){abrir();setInterval(abrir,60000)}
+
+// Os filmes passam uns para os outros. Carregam um de cada vez, param fora do ecrã e podem ser parados.
+const film=$('[data-film]');
+if(film){
+  const slides=all('.slide'),tabs=all('.film-tabs button'),play=$('.film-play'),use=play.querySelector('use'),movel=matchMedia('(max-width:820px)');
+  const poupar=navigator.connection?.saveData===true;
+  let at=0,parado=calm||poupar,visivel=true,raf=0;
+  const video=i=>{const s=slides[i];let v=s.querySelector('video');if(!v){v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-hidden','true');v.tabIndex=-1;v.src=`assets/filmes/${s.dataset.slide}-${movel.matches?'m':'d'}.mp4`;v.style.opacity='0';v.addEventListener('playing',()=>{v.style.opacity='1'},{once:true});v.addEventListener('ended',()=>{if(i===at)ir((at+1)%slides.length)});s.append(v)}return v};
+  const barra=()=>{raf=0;const v=slides[at].querySelector('video');if(v?.duration)tabs[at].style.setProperty('--p',(v.currentTime/v.duration).toFixed(3));if(!parado&&visivel)raf=requestAnimationFrame(barra)};
+  const correr=()=>{const v=slides[at].querySelector('video');if(parado||!visivel||document.hidden){v?.pause();return}video(at).play().catch(()=>{});if(!raf)raf=requestAnimationFrame(barra);const n=(at+1)%slides.length;setTimeout(()=>{if(!parado)video(n)},1500)};
+  const ir=i=>{const antes=at;at=i;slides.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('out',k===antes&&k!==i)});setTimeout(()=>{if(at!==antes){slides[antes].classList.remove('out');const v=slides[antes].querySelector('video');v?.pause()}},950);tabs.forEach((t,k)=>{t.setAttribute('aria-pressed',String(k===i));t.style.setProperty('--p',parado&&k===i?1:0)});const v=slides[i].querySelector('video');if(v)v.currentTime=0;correr()};
+  const estadoFilme=()=>{play.hidden=false;play.setAttribute('aria-label',parado?'Continuar os filmes':'Parar os filmes');use.setAttribute('href',parado?'#i-tocar':'#i-pausa')};
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>ir(i)));
+  play.addEventListener('click',()=>{parado=!parado;estadoFilme();correr()});
+  document.addEventListener('visibilitychange',correr);
+  new IntersectionObserver(es=>{visivel=es[0].isIntersecting;correr()}).observe(film);
+  if(parado)tabs[0].style.setProperty('--p',1);estadoFilme();
+}
+
+// O tambor da lavandaria roda quando está à vista.
+const tambor=$('[data-tambor]');
+if(tambor&&!calm&&navigator.connection?.saveData!==true)new IntersectionObserver(es=>{
+  let v=tambor.parentNode.querySelector('video');
+  if(es[0].isIntersecting){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('aria-hidden','true');v.src=tambor.dataset.tambor;tambor.after(v)}v.play().catch(()=>{})}else v?.pause();
+},{rootMargin:'120px'}).observe(tambor);

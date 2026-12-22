@@ -61,14 +61,14 @@ test('pack choices and Escape', async (t) => {
     await page.close();
   });
 
-  await t.test('four packs form two rows of two on a phone', async () => {
+  await t.test('four packs sit side by side on a phone', async () => {
     const page = await browser.newPage({viewport: {width: 390, height: 900}});
     await page.goto(`${base}/?retorno=1`, {waitUntil: 'domcontentloaded'});
     await page.waitForFunction(() => document.documentElement.classList.contains('js'));
     const layout = await page.evaluate(packLayout);
-    assert.equal(layout.columns, 2);
-    assert.equal(layout.rows, 2);
-    assert.ok(layout.card >= 140, `pack card is only ${layout.card}px`);
+    assert.equal(layout.columns, 4);
+    assert.equal(layout.rows, 1);
+    assert.ok(layout.card >= 56, `pack card is only ${layout.card}px`);
     assert.ok(layout.trailing < 24, `orphan space of ${layout.trailing}px`);
     assert.equal(layout.overflow, false);
     await page.close();

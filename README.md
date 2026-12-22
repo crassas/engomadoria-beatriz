@@ -18,14 +18,13 @@ Os dados são definidos uma vez em `src/data.mjs` e usados para construir a pág
 
 O GitHub Actions renderiza o filme Remotion e verifica os percursos num navegador real. Guarda o vídeo e as provas em `.review/`.
 
-## Família Beatriz e Elite (22/12/2026)
-A pedido do João, o site partilha a base do Grupo Elite Limpeza: letra DM Sans, azul `#0a2958`, cabeçalho, cartões, passos e barra de contacto. A Beatriz guarda o rosa do logótipo (`#c8174f`), o cabide e os talões cor-de-rosa e azuis que se veem nas fotografias. A página está em `src/pagina.mjs`; estilos em `src/beatriz.css`.
+## Beatriz e Elite: irmãs, não gémeas (22/12/2026)
+A pedido do João, cada empresa tem a sua essência. A Beatriz usa a letra redonda Nunito, o rosa e o azul-petróleo do logótipo, filmes de roupa a ser cuidada e fotografias em janela redonda, como a porta da máquina de lavar. A página da Elite dentro deste site guarda a DM Sans, o azul e o dourado.
 
-O filme de abertura saiu: tapava a página cerca de 6 segundos e a carrinha trazia o nome mal escrito. As fotografias de banco usadas na página da Elite foram trocadas por fotografias reais da equipa.
-
+Não voltar a: talões pendurados, ícones desenhados à mão, blocos em azul da Elite. Os ícones vêm de `src/icones.mjs` (Tabler e WhatsApp oficial). A página está em `src/pagina.mjs`; estilos em `src/beatriz.css`; filmes em `docs/assets/filmes`. Créditos em `materiais/CREDITOS-IMAGENS.md`.
 
 ## Informação por confirmar
-A fotografia dos cabides está identificada como imagem ilustrativa até a D. Beatriz confirmar se é da loja. Falta também confirmar se a carrinha é a dela.
+Os filmes e as fotografias de banco estão identificados como ilustrativos. Falta confirmar com a D. Beatriz se a carrinha é a dela.
 
 Morada confirmada: Praça das Flores 42, Porto. Código postal 4300-401, conforme a ficha do Google (22/12/2026). A página não inventa avaliações, disponibilidade, recolha, entrega ou prazos. A estratégia local deve usar a morada real, de forma consistente. O site é indexável sem Google Business; não existe garantia de posição ou de citação por sistemas de IA.
 

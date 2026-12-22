@@ -11,11 +11,18 @@ test('a página abre logo, sem filme a tapar o primeiro ecrã', () => {
   assert.match(page, /A sua roupa, tratada como merece\./);
 });
 
-test('a Beatriz e a Elite partilham letra e azul, e cada uma guarda a sua cor', () => {
-  assert.match(css, /--navy:#0a2958/);
-  assert.match(css, /--rose:#c8174f/);
-  assert.match(css, /font:17px\/1\.55 DM/);
-  assert.match(css, /\.hero-elite/);
+test('irmãs, não gémeas: a Beatriz tem letra e cores próprias e a Elite guarda as dela', () => {
+  assert.match(css, /--ink:#00365a/);
+  assert.match(css, /--rose:#d61a5c/);
+  assert.match(css, /body\{[^}]*Nunito/);
+  assert.match(css, /\.casa-elite\{[^}]*DM/);
+});
+
+test('os ícones vêm de um conjunto profissional e o WhatsApp é o oficial', () => {
+  const icones = fs.readFileSync('src/icones.mjs', 'utf8');
+  assert.match(icones, /Tabler Icons/);
+  assert.match(icones, /M17\.472 14\.382/);
+  assert.doesNotMatch(page, /const s = \{/);
 });
 
 test('sem fotografias de fora nem numeração decorativa', () => {

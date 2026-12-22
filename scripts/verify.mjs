@@ -30,7 +30,7 @@ for(const width of [320,360,390,768,1440]){
  check(await page.locator('h1').count()===1,`${width}: one visible page heading`);
  check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width}: no horizontal overflow`);
  check(await page.evaluate(()=>Array.from(document.images).filter(i=>new URL(i.src,location.href).origin!==location.origin).every(i=>i.getAttribute('src')?.length>0)),`${width}: external image references are configured`);
- check(await page.evaluate(()=>document.fonts.check('16px DM')),`${width}: local fonts load`);
+ check(await page.evaluate(()=>document.fonts.check('16px Nunito')),`${width}: local fonts load`);
  await page.locator('#kg').fill('20');check((await page.locator('#kg-total').innerText())==='40 €'&&decodeURIComponent(await page.locator('#kg-whatsapp').getAttribute('href')).includes('20 kg'),`${width}: laundry estimate is 2 € per kilo and reaches the message`);
  await page.locator('.pack-option[data-pieces="20"]').click();check((await page.locator('#pack-note').innerText()).includes('25 peças'),`${width}: the 20-piece pack explains the pickup minimum`);
  for(const pack of business.packs){await page.locator(`.pack-option[data-pieces="${pack.pieces}"]`).click();const summary=await page.locator('#pack-summary').innerText();const href=await page.locator('#pack-whatsapp').getAttribute('href');check(summary===`${pack.pieces} peças · ${pack.price} €`&&decodeURIComponent(href).includes(`${pack.pieces} peças (${pack.price} €)`),`${width}: ${pack.pieces}-piece WhatsApp message`)}
@@ -59,7 +59,7 @@ for(const width of [320,360,390,768,1440]){
  await page.locator('#request-notes').focus();await page.keyboard.press('Escape');check(await page.evaluate(()=>document.activeElement.id)==='request-notes','escape: closed menu keeps the request focused');
  await page.locator('.menu-toggle').click();check(await page.locator('#mobile-menu').isVisible(),'escape: menu can open');await page.keyboard.press('Escape');check(await page.locator('#mobile-menu').isHidden()&&await page.evaluate(()=>document.activeElement.classList.contains('menu-toggle')),'escape: open menu closes and returns focus');
  const layout=await page.evaluate(()=>{const box=document.querySelector('.pack-options').getBoundingClientRect();const cards=[...document.querySelectorAll('.pack-option')].map(el=>el.getBoundingClientRect());const rows=[];for(const card of cards){if(!rows.some(top=>Math.abs(top-card.top)<8))rows.push(card.top)}return {columns:getComputedStyle(document.querySelector('.pack-options')).gridTemplateColumns.split(' ').length,rows:rows.length,card:Math.round(cards[0].width),trailing:Math.round(box.right-cards.at(-1).right)}});
- check(layout.columns===2&&layout.rows===2&&layout.card>=140&&layout.trailing<24,'390: four packs form two rows of two');await page.close();
+ check(layout.columns===4&&layout.rows===1&&layout.card>=56&&layout.trailing<24,'390: four packs sit side by side and stay easy to tap');await page.close();
 }
 {
  const page=await browser.newPage({viewport:{width:390,height:800}});await page.goto('http://127.0.0.1:4173/');const dock=page.locator('.dock');
@@ -72,6 +72,18 @@ for(const width of [320,360,390,768,1440]){
 }
 const context=await browser.newContext({reducedMotion:'reduce'});const page=await context.newPage();await page.goto('http://127.0.0.1:4173');check(await page.locator('.road img').isVisible(),'reduced motion: the van stays visible and still');await context.close();
 const nojs=await browser.newContext({javaScriptEnabled:false});const p=await nojs.newPage();await p.goto('http://127.0.0.1:4173');check(await p.locator('h1').isVisible(),'no JavaScript: main content remains visible');check(await p.locator('noscript a').count()>=business.packs.length,'no JavaScript: every pack has a direct WhatsApp link');await nojs.close();
+{
+ const page=await browser.newPage({viewport:{width:390,height:844}});await page.goto('http://127.0.0.1:4173/');await page.waitForTimeout(1800);
+ const on=()=>page.evaluate(()=>[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on')));
+ check(await page.evaluate(()=>{const v=document.querySelector('.slide.on video');return !!v&&!v.paused&&v.muted&&v.currentTime>0}),'films: the first one plays, silent');
+ await page.locator('.film-tabs button').nth(2).click();await page.waitForTimeout(1200);check(await on()===2,'films: a name jumps to its film');
+ await page.locator('.film-play').click();check(await page.evaluate(()=>[...document.querySelectorAll('.film video')].every(v=>v.paused)),'films: can be stopped');
+ await page.locator('.film-play').click();await page.waitForFunction(()=>[...document.querySelectorAll('.slide')].findIndex(s=>s.classList.contains('on'))===3,null,{timeout:9000}).catch(()=>{});check(await on()===3,'films: move on by themselves');
+ for(const width of [320,360,390,430]){await page.setViewportSize({width,height:800});await page.locator('#al').scrollIntoViewIfNeeded();await page.waitForTimeout(500);
+  const d=await page.evaluate(()=>{const r=document.querySelector('.dock').getBoundingClientRect();return {off:Math.abs((r.left+r.right)/2-document.documentElement.clientWidth/2),h:r.height,w:r.width}});check(d.off<=.5&&d.h<=56&&d.w<=width-32,`${width}: quick bar is centred and compact`)}
+ await page.close();
+ const calm=await browser.newContext({reducedMotion:'reduce'});const q=await calm.newPage();await q.goto('http://127.0.0.1:4173/');await q.waitForTimeout(800);check(await q.locator('.film video').count()===0,'reduced motion: films wait for the visitor');await calm.close();
+}
 for(const route of ['precos/','contactos/','perguntas-frequentes/']){const page=await browser.newPage();const response=await page.goto('http://127.0.0.1:4173/'+route);check(response.status()===200,route+': loads');check((await page.locator('h1').count())===1,route+': heading present');const schema=JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());check(schema['@graph'][0].telephone==='+351923250845',route+': valid structured data');await page.close()}
 }catch(error){errors.push(error.stack||error.message)}finally{await browser.close();server.close();}
 fs.writeFileSync(`${out}/verification.json`,JSON.stringify({checkedAt:new Date().toISOString(),checks:results,errors},null,2));console.log(JSON.stringify({passed:results.filter(x=>x.passed).length,checks:results.length,errors},null,2));if(errors.length)process.exitCode=1;
