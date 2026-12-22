@@ -1,28 +1,176 @@
 {
-  "checkedAt": "2026-12-21T18:38:21.178Z",
+  "checkedAt": "2026-12-22T09:22:45.364Z",
   "checks": [
     {
       "name": "all local image files exist on disk",
       "passed": true
     },
     {
-      "name": "390: brief opening leaves the page immediately usable",
+      "name": "390 /: heading visible at once, no opening film",
       "passed": true
     },
     {
-      "name": "390: opening has no WCAG A/AA violations",
+      "name": "390 /: no horizontal overflow",
       "passed": true
     },
     {
-      "name": "1440: brief opening leaves the page immediately usable",
+      "name": "390 /: no WCAG A/AA violations",
       "passed": true
     },
     {
-      "name": "1440: opening has no WCAG A/AA violations",
+      "name": "390 /precos/: heading visible at once, no opening film",
       "passed": true
     },
     {
-      "name": "intro: immediate entry works",
+      "name": "390 /precos/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390 /precos/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "390 /recolha-entrega-engomadoria-porto/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "390 /recolha-entrega-engomadoria-porto/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390 /recolha-entrega-engomadoria-porto/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "390 /perguntas-frequentes/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "390 /perguntas-frequentes/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390 /perguntas-frequentes/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "390 /contactos/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "390 /contactos/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390 /contactos/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "390 /termos/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "390 /termos/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390 /termos/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "390 /grupo-elite-limpeza/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "390 /grupo-elite-limpeza/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "390 /grupo-elite-limpeza/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "1440 /: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "1440 /: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "1440 /: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "1440 /precos/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "1440 /precos/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "1440 /precos/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "1440 /recolha-entrega-engomadoria-porto/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "1440 /recolha-entrega-engomadoria-porto/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "1440 /recolha-entrega-engomadoria-porto/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "1440 /perguntas-frequentes/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "1440 /perguntas-frequentes/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "1440 /perguntas-frequentes/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "1440 /contactos/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "1440 /contactos/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "1440 /contactos/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "1440 /termos/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "1440 /termos/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "1440 /termos/: no WCAG A/AA violations",
+      "passed": true
+    },
+    {
+      "name": "1440 /grupo-elite-limpeza/: heading visible at once, no opening film",
+      "passed": true
+    },
+    {
+      "name": "1440 /grupo-elite-limpeza/: no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "1440 /grupo-elite-limpeza/: no WCAG A/AA violations",
       "passed": true
     },
     {
@@ -42,7 +190,11 @@
       "passed": true
     },
     {
-      "name": "320: introduction finishes",
+      "name": "320: laundry estimate is 2 € per kilo and reaches the message",
+      "passed": true
+    },
+    {
+      "name": "320: the 20-piece pack explains the pickup minimum",
       "passed": true
     },
     {
@@ -82,15 +234,7 @@
       "passed": true
     },
     {
-      "name": "320: presentation video removed",
-      "passed": true
-    },
-    {
-      "name": "320: hours and AL visible",
-      "passed": true
-    },
-    {
-      "name": "320: motion control intentionally absent",
+      "name": "320: opening hours visible",
       "passed": true
     },
     {
@@ -99,14 +243,6 @@
     },
     {
       "name": "320: no WCAG A/AA violations",
-      "passed": true
-    },
-    {
-      "name": "320: rotating message 2 is accessible",
-      "passed": true
-    },
-    {
-      "name": "320: rotating message 3 is accessible",
       "passed": true
     },
     {
@@ -134,7 +270,11 @@
       "passed": true
     },
     {
-      "name": "360: introduction finishes",
+      "name": "360: laundry estimate is 2 € per kilo and reaches the message",
+      "passed": true
+    },
+    {
+      "name": "360: the 20-piece pack explains the pickup minimum",
       "passed": true
     },
     {
@@ -174,15 +314,7 @@
       "passed": true
     },
     {
-      "name": "360: presentation video removed",
-      "passed": true
-    },
-    {
-      "name": "360: hours and AL visible",
-      "passed": true
-    },
-    {
-      "name": "360: motion control intentionally absent",
+      "name": "360: opening hours visible",
       "passed": true
     },
     {
@@ -191,14 +323,6 @@
     },
     {
       "name": "360: no WCAG A/AA violations",
-      "passed": true
-    },
-    {
-      "name": "360: rotating message 2 is accessible",
-      "passed": true
-    },
-    {
-      "name": "360: rotating message 3 is accessible",
       "passed": true
     },
     {
@@ -226,7 +350,11 @@
       "passed": true
     },
     {
-      "name": "390: introduction finishes",
+      "name": "390: laundry estimate is 2 € per kilo and reaches the message",
+      "passed": true
+    },
+    {
+      "name": "390: the 20-piece pack explains the pickup minimum",
       "passed": true
     },
     {
@@ -266,15 +394,7 @@
       "passed": true
     },
     {
-      "name": "390: presentation video removed",
-      "passed": true
-    },
-    {
-      "name": "390: hours and AL visible",
-      "passed": true
-    },
-    {
-      "name": "390: motion control intentionally absent",
+      "name": "390: opening hours visible",
       "passed": true
     },
     {
@@ -283,14 +403,6 @@
     },
     {
       "name": "390: no WCAG A/AA violations",
-      "passed": true
-    },
-    {
-      "name": "390: rotating message 2 is accessible",
-      "passed": true
-    },
-    {
-      "name": "390: rotating message 3 is accessible",
       "passed": true
     },
     {
@@ -318,7 +430,11 @@
       "passed": true
     },
     {
-      "name": "768: introduction finishes",
+      "name": "768: laundry estimate is 2 € per kilo and reaches the message",
+      "passed": true
+    },
+    {
+      "name": "768: the 20-piece pack explains the pickup minimum",
       "passed": true
     },
     {
@@ -350,15 +466,7 @@
       "passed": true
     },
     {
-      "name": "768: presentation video removed",
-      "passed": true
-    },
-    {
-      "name": "768: hours and AL visible",
-      "passed": true
-    },
-    {
-      "name": "768: motion control intentionally absent",
+      "name": "768: opening hours visible",
       "passed": true
     },
     {
@@ -367,14 +475,6 @@
     },
     {
       "name": "768: no WCAG A/AA violations",
-      "passed": true
-    },
-    {
-      "name": "768: rotating message 2 is accessible",
-      "passed": true
-    },
-    {
-      "name": "768: rotating message 3 is accessible",
       "passed": true
     },
     {
@@ -402,7 +502,11 @@
       "passed": true
     },
     {
-      "name": "1440: introduction finishes",
+      "name": "1440: laundry estimate is 2 € per kilo and reaches the message",
+      "passed": true
+    },
+    {
+      "name": "1440: the 20-piece pack explains the pickup minimum",
       "passed": true
     },
     {
@@ -434,15 +538,7 @@
       "passed": true
     },
     {
-      "name": "1440: presentation video removed",
-      "passed": true
-    },
-    {
-      "name": "1440: hours and AL visible",
-      "passed": true
-    },
-    {
-      "name": "1440: motion control intentionally absent",
+      "name": "1440: opening hours visible",
       "passed": true
     },
     {
@@ -451,14 +547,6 @@
     },
     {
       "name": "1440: no WCAG A/AA violations",
-      "passed": true
-    },
-    {
-      "name": "1440: rotating message 2 is accessible",
-      "passed": true
-    },
-    {
-      "name": "1440: rotating message 3 is accessible",
       "passed": true
     },
     {
@@ -490,23 +578,27 @@
       "passed": true
     },
     {
-      "name": "elite mobile: quote bar hidden on the hero",
+      "name": "quick bar: hidden while the main button is on screen",
       "passed": true
     },
     {
-      "name": "elite mobile: quote bar appears after the hero",
+      "name": "quick bar: visible while reading",
       "passed": true
     },
     {
-      "name": "elite mobile: quote bar hides on the contact section",
+      "name": "quick bar: hidden over the contacts",
       "passed": true
     },
     {
-      "name": "prices page does not carry the partner quote script",
+      "name": "van: moves with the scroll",
       "passed": true
     },
     {
-      "name": "reduced motion: no introduction",
+      "name": "elite: every WhatsApp link reaches the Elite number",
+      "passed": true
+    },
+    {
+      "name": "reduced motion: the van stays visible and still",
       "passed": true
     },
     {
