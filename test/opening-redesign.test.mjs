@@ -8,7 +8,7 @@ const build = fs.readFileSync('scripts/build.mjs', 'utf8');
 
 test('a página abre logo, sem filme a tapar o primeiro ecrã', () => {
   assert.doesNotMatch(page + build, /class="intro|intro-video/);
-  assert.match(page, /A sua roupa, tratada como merece\./);
+  assert.match(page, /O cesto encheu\. A Beatriz passa\./);
 });
 
 test('irmãs, não gémeas: a Beatriz tem letra e cores próprias e a Elite guarda as dela', () => {
