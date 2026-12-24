@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T15:29:55.437Z",
+  "checkedAt": "2026-12-24T10:18:38.093Z",
   "checks": [
     {
       "name": "all local image files exist on disk",
@@ -194,11 +194,7 @@
       "passed": true
     },
     {
-      "name": "320: the 20-piece pack explains the pickup minimum",
-      "passed": true
-    },
-    {
-      "name": "320: 20-piece WhatsApp message",
+      "name": "320: the shop-only pack is not offered",
       "passed": true
     },
     {
@@ -234,7 +230,7 @@
       "passed": true
     },
     {
-      "name": "320: opening hours visible",
+      "name": "320: pickup conditions visible",
       "passed": true
     },
     {
@@ -274,11 +270,7 @@
       "passed": true
     },
     {
-      "name": "360: the 20-piece pack explains the pickup minimum",
-      "passed": true
-    },
-    {
-      "name": "360: 20-piece WhatsApp message",
+      "name": "360: the shop-only pack is not offered",
       "passed": true
     },
     {
@@ -314,7 +306,7 @@
       "passed": true
     },
     {
-      "name": "360: opening hours visible",
+      "name": "360: pickup conditions visible",
       "passed": true
     },
     {
@@ -354,11 +346,7 @@
       "passed": true
     },
     {
-      "name": "390: the 20-piece pack explains the pickup minimum",
-      "passed": true
-    },
-    {
-      "name": "390: 20-piece WhatsApp message",
+      "name": "390: the shop-only pack is not offered",
       "passed": true
     },
     {
@@ -394,7 +382,7 @@
       "passed": true
     },
     {
-      "name": "390: opening hours visible",
+      "name": "390: pickup conditions visible",
       "passed": true
     },
     {
@@ -434,11 +422,7 @@
       "passed": true
     },
     {
-      "name": "768: the 20-piece pack explains the pickup minimum",
-      "passed": true
-    },
-    {
-      "name": "768: 20-piece WhatsApp message",
+      "name": "768: the shop-only pack is not offered",
       "passed": true
     },
     {
@@ -466,7 +450,7 @@
       "passed": true
     },
     {
-      "name": "768: opening hours visible",
+      "name": "768: pickup conditions visible",
       "passed": true
     },
     {
@@ -506,11 +490,7 @@
       "passed": true
     },
     {
-      "name": "1440: the 20-piece pack explains the pickup minimum",
-      "passed": true
-    },
-    {
-      "name": "1440: 20-piece WhatsApp message",
+      "name": "1440: the shop-only pack is not offered",
       "passed": true
     },
     {
@@ -538,7 +518,7 @@
       "passed": true
     },
     {
-      "name": "1440: opening hours visible",
+      "name": "1440: pickup conditions visible",
       "passed": true
     },
     {
@@ -558,7 +538,7 @@
       "passed": true
     },
     {
-      "name": "1440: four packs fill the row",
+      "name": "1440: three packs fill the row",
       "passed": true
     },
     {
@@ -574,7 +554,7 @@
       "passed": true
     },
     {
-      "name": "390: four packs sit side by side and stay easy to tap",
+      "name": "390: three packs sit side by side and stay easy to tap",
       "passed": true
     },
     {
