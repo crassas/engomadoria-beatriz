@@ -26,6 +26,6 @@ Não voltar a: talões pendurados, ícones desenhados à mão, blocos em azul da
 ## Informação por confirmar
 Os filmes e as fotografias de banco estão identificados como ilustrativos. Falta confirmar com a D. Beatriz se a carrinha é a dela.
 
-Morada confirmada: Praça das Flores 42, Porto. Código postal 4300-401, conforme a ficha do Google (22/12/2026). A página não inventa avaliações, disponibilidade, recolha, entrega ou prazos. A estratégia local deve usar a morada real, de forma consistente. O site é indexável sem Google Business; não existe garantia de posição ou de citação por sistemas de IA.
+Mudança de instalações a 24/12/2026: o site não mostra morada nem horário de loja. Morada anterior: Praça das Flores 42, Porto. Código postal 4300-401, conforme a ficha do Google (22/12/2026). A página não inventa avaliações, disponibilidade, recolha, entrega ou prazos. A estratégia local deve usar a morada real, de forma consistente. O site é indexável sem Google Business; não existe garantia de posição ou de citação por sistemas de IA.
 
 Publicação: GitHub Pages, pasta `docs` da branch `main`.

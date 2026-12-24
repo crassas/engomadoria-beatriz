@@ -1,5 +1,4 @@
 import {business,wa,packMessage} from './data.mjs';
-import {estado} from './horario.mjs';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
@@ -37,7 +36,7 @@ if(select){
   const choose=p=>{
     all('.pack-option').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.pieces)===p.pieces)));
     const t=`${p.pieces} peças · ${p.price} €`;$('#pack-summary').textContent=t;const pr=$('#pack-price'),novo=String(p.price);$('#pack-what').textContent=p.pieces+' peças engomadas';$('#pack-unit').textContent=(p.price/p.pieces).toFixed(2).replace('.',',')+' € por peça';if(pr.textContent!==novo){pr.textContent=novo;pr.classList.remove('muda');void pr.offsetWidth;pr.classList.add('muda')}$('#pack-status').textContent='Pack selecionado: '+t;
-    $('#pack-note').textContent=p.pieces<business.pickupMinimumPieces?`Entregue e levante na loja. A recolha em casa pede pelo menos ${business.pickupMinimumPieces} peças.`:'Pode pedir recolha e entrega. A Beatriz confirma a zona, o dia e o prazo.';
+    $('#pack-note').textContent='Com recolha e entrega. A Beatriz confirma a zona, o dia e o prazo.';
     $('#pack-whatsapp').href=wa(packMessage(p));pack.value=String(p.pieces);select.value='pack';update();
   };
   all('.pack-option').forEach(b=>b.addEventListener('click',()=>choose(findPack(b.dataset.pieces))));
@@ -62,10 +61,6 @@ if(road&&!calm){
   new IntersectionObserver(es=>{seen=es[0].isIntersecting;go()},{rootMargin:'100px'}).observe(road);
   addEventListener('scroll',go,{passive:true});addEventListener('resize',go,{passive:true});
 }
-
-// Loja aberta ou fechada, pelo horário habitual.
-const lojas=all('[data-open]'),abrir=()=>{const e=estado();for(const p of lojas){p.textContent=e.texto;p.hidden=!e.texto;p.classList.toggle('is-open',e.aberta)}};
-if(lojas.length){abrir();setInterval(abrir,60000)}
 
 // Os filmes passam uns para os outros. Carregam um de cada vez, param fora do ecrã e podem ser parados.
 const film=$('[data-film]');

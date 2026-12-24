@@ -33,7 +33,8 @@ Outros serviços:
 - Limpeza têxtil
 
 Contacto e morada:
-- Praça das Flores 42, Porto (morada confirmada a 11-10-2026; código postal 4300-401 na ficha do Google, visto a 22-12-2026)
+- **24-12-2026: mudança de instalações.** A pedido do Sr. João, o site fica só com recolha e entrega e contacto: sem morada, sem horário de loja e sem o pack de 20 peças (abaixo do mínimo de 25 da recolha).
+- Morada anterior, já fora do site: Praça das Flores 42, Porto (morada confirmada a 11-10-2026; código postal 4300-401 na ficha do Google, visto a 22-12-2026)
 - 923 250 845
 - Telefone ou WhatsApp
 

@@ -6,11 +6,11 @@ import {createCustomerService} from '../customer-area/src/service.mjs';
 
 const sql = fs.readFileSync(new URL('../customer-area/migrations/001_accounts_orders.sql', import.meta.url), 'utf8');
 
-test('the order catalogue matches the published packs', () => {
+test('the order catalogue matches all the packs, published or paused', () => {
   const inserted = sql.match(/INSERT INTO public\.beatriz_packs VALUES ([^;]+);/);
   assert.ok(inserted, 'beatriz_packs insert is missing');
   const pairs = [...inserted[1].matchAll(/\((\d+)\s*,\s*(\d+(?:\.\d+)?)\)/g)].map((match) => [Number(match[1]), Number(match[2])]);
-  assert.deepEqual(pairs, business.packs.map((pack) => [pack.pieces, pack.price]));
+  assert.deepEqual(pairs, business.allPacks.map((pack) => [pack.pieces, pack.price]));
 });
 
 function clientRecordingOrders() {

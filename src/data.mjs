@@ -1,14 +1,15 @@
+const allPacks = [{pieces:20,price:29},{pieces:40,price:49},{pieces:60,price:69},{pieces:80,price:89}];
 export const business = {
   name: 'Engomadoria Beatriz',
   fullName: 'Engomadoria Beatriz Lavandaria',
   url: 'https://engomadoriabeatriz.pt/',
-  streetAddress: 'Praça das Flores 42',
-  city: 'Porto',
-  postalCode: '4300-401',
+  // Mudança de instalações (24-12-2026): sem morada nem horário de loja no site, só recolha e entrega.
   placeId: 'ChIJ9YSMPZBlJA0RUihtCetBBkk',
   phone: '+351923250845',
   displayPhone: '923 250 845',
-  packs: [{pieces:20,price:29},{pieces:40,price:49},{pieces:60,price:69},{pieces:80,price:89}],
+  // O pack de 20 peças só servia a loja: a recolha pede pelo menos 25. Volta quando houver loja (tirar o filtro).
+  allPacks,
+  packs: allPacks.filter(p=>p.pieces>=25),
   services: ['Limpeza a seco','Carpetes','Cortinados','Peles','Edredões','Cobertores'],
   pickupArea: 'Grande Porto',
   pickupMinimumPieces: 25,
@@ -18,7 +19,7 @@ export const business = {
   alPricePerKg: 2,
   experienceYears: 20,
   faq: [
-    ['Quanto custam os packs mensais?', '20 peças: 29 €. 40 peças: 49 €. 60 peças: 69 €. 80 peças: 89 €. Os preços dos packs são fixos. Peças de maior dimensão contam como duas peças.'],
+    ['Quanto custam os packs mensais?', '40 peças: 49 €. 60 peças: 69 €. 80 peças: 89 €. Os preços dos packs são fixos. Peças de maior dimensão contam como duas peças.'],
     ['Como funciona um pedido?', 'Escolha o pack ou serviço e contacte a Beatriz. Para recolha e entrega ao domicílio, o serviço abrange o Grande Porto e exige um mínimo de 25 peças. O pagamento é feito antecipadamente, em dinheiro ou por MB WAY.'],
     ['Quanto tempo demora?', 'Na engomadoria, o prazo habitual é até 72 horas. Alojamento Local, tratamento de manchas e outros serviços de lavandaria ou limpeza têxtil podem precisar de mais tempo; o prazo é confirmado caso a caso.'],
     ['Há recolha e entrega ao domicílio?', 'Sim. A recolha e entrega está disponível no Grande Porto, com um mínimo de 25 peças por serviço. Para esse mínimo, cada peça de maior dimensão conta como duas. Confirme por WhatsApp a zona, o dia e as condições antes da recolha.'],
@@ -32,9 +33,9 @@ export const business = {
     ['Usam produtos específicos para diferentes tipos de roupa?', 'Sim. São usados produtos adequados ao tipo de roupa, incluindo roupa branca e necessidades específicas. Indique previamente alergias ou cuidados especiais.'],
     ['O que acontece se tiver um problema com o serviço?', 'Fale diretamente com a D. Beatriz. Reclamações ou situações com uma peça são analisadas diretamente consigo para encontrar uma solução.'],
     ['Que outros serviços posso consultar?', 'Limpeza a seco, carpetes, cortinados, peles, edredões e cobertores, entre outros serviços de limpeza têxtil. Alguns serviços são realizados com parceiro especializado e a disponibilidade, o prazo e o orçamento são confirmados antes de avançar.'],
-    ['Qual é o horário?', 'A loja funciona de segunda a sexta-feira, das 10:00 às 12:30 e das 14:00 às 19:00, e sábado das 10:00 às 15:00. Chamadas e novos pedidos: dias úteis até às 18:00.'],
-    ['Onde fica a loja?', 'A Engomadoria Beatriz fica na Praça das Flores 42, no Porto. Pode deixar e levantar a roupa diretamente na loja, dentro do horário: segunda a sexta-feira das 10:00 às 12:30 e das 14:00 às 19:00, e sábado das 10:00 às 15:00.'],
-    ['Quanto custa engomar uma camisa?', 'Nos packs mensais, cada peça fica entre 1,11 € (pack de 80 peças, 89 €) e 1,45 € (pack de 20 peças, 29 €). Camisas e peças semelhantes contam como uma peça. Para peças fora de pack, confirme o preço por WhatsApp.'],
+    ['Quando posso ligar ou fazer um pedido?', 'Em dias úteis, até às 18:00, por telefone ou WhatsApp: 923 250 845. O dia da recolha é combinado com a Beatriz.'],
+    ['Posso deixar a roupa na loja?', 'Neste momento, não. Trabalhamos só com recolha e entrega no Grande Porto, a partir de 25 peças. Combine o dia com a Beatriz por WhatsApp ou telefone.'],
+    ['Quanto custa engomar uma camisa?', 'Nos packs mensais, cada peça fica entre 1,11 € (pack de 80 peças, 89 €) e 1,23 € (pack de 40 peças, 49 €). Camisas e peças semelhantes contam como uma peça. Para peças fora de pack, confirme o preço por WhatsApp.'],
     ['Fazem limpeza a seco?', 'Sim. A limpeza a seco faz parte dos serviços de limpeza têxtil da Beatriz, tal como carpetes, cortinados, peles, edredões e cobertores. Alguns destes serviços são realizados com parceiro especializado; a disponibilidade, o prazo e o orçamento são confirmados antes de avançar.']
   ]
 };

@@ -49,24 +49,24 @@ test('pack choices and Escape', async (t) => {
     server.close();
   });
 
-  await t.test('four packs fill the row on desktop', async () => {
+  await t.test('three packs fill the row on desktop', async () => {
     const page = await browser.newPage({viewport: {width: 1440, height: 1000}});
     await page.goto(`${base}/?retorno=1`, {waitUntil: 'domcontentloaded'});
     await page.waitForFunction(() => document.documentElement.classList.contains('js'));
     const layout = await page.evaluate(packLayout);
-    assert.equal(layout.columns, 4);
+    assert.equal(layout.columns, 3);
     assert.equal(layout.rows, 1);
     assert.ok(layout.trailing < 24, `empty column of ${layout.trailing}px`);
     assert.equal(layout.overflow, false);
     await page.close();
   });
 
-  await t.test('four packs sit side by side on a phone', async () => {
+  await t.test('three packs sit side by side on a phone', async () => {
     const page = await browser.newPage({viewport: {width: 390, height: 900}});
     await page.goto(`${base}/?retorno=1`, {waitUntil: 'domcontentloaded'});
     await page.waitForFunction(() => document.documentElement.classList.contains('js'));
     const layout = await page.evaluate(packLayout);
-    assert.equal(layout.columns, 4);
+    assert.equal(layout.columns, 3);
     assert.equal(layout.rows, 1);
     assert.ok(layout.card >= 56, `pack card is only ${layout.card}px`);
     assert.ok(layout.trailing < 24, `orphan space of ${layout.trailing}px`);
@@ -88,4 +88,12 @@ test('pack choices and Escape', async (t) => {
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains('menu-toggle')), true);
     await page.close();
   });
+});
+
+test('mudança de instalações: nada no site manda pessoas à loja antiga', () => {
+  for (const file of fs.readdirSync('docs', {recursive: true}).filter((f) => /\.(html|txt|vcf|js|xml)$/.test(f))) {
+    const content = fs.readFileSync('docs/' + file, 'utf8');
+    assert.doesNotMatch(content, /Praça das Flores|4300-401|Horário da loja|10:00–12:30|openingHours|google\.com\/maps/i, file);
+    if (file.endsWith('.html')) assert.doesNotMatch(content, /20 peças|29 ?€/, file);
+  }
 });

@@ -32,14 +32,14 @@ for(const width of [320,360,390,768,1440]){
  check(await page.evaluate(()=>Array.from(document.images).filter(i=>new URL(i.src,location.href).origin!==location.origin).every(i=>i.getAttribute('src')?.length>0)),`${width}: external image references are configured`);
  check(await page.evaluate(()=>document.fonts.check('16px Nunito')),`${width}: local fonts load`);
  await page.locator('#kg').fill('20');check((await page.locator('#kg-total').innerText())==='40'&&decodeURIComponent(await page.locator('#kg-whatsapp').getAttribute('href')).includes('20 kg'),`${width}: laundry estimate is 2 € per kilo and reaches the message`);
- await page.locator('.pack-option[data-pieces="20"]').click();check((await page.locator('#pack-note').innerText()).includes('25 peças'),`${width}: the 20-piece pack explains the pickup minimum`);
+ check(await page.locator('.pack-option[data-pieces="20"]').count()===0,`${width}: the shop-only pack is not offered`);
  for(const pack of business.packs){await page.locator(`.pack-option[data-pieces="${pack.pieces}"]`).click();const summary=await page.locator('#pack-summary').innerText();const href=await page.locator('#pack-whatsapp').getAttribute('href');check(summary===`${pack.pieces} peças · ${pack.price} €`&&decodeURIComponent(href).includes(`${pack.pieces} peças (${pack.price} €)`),`${width}: ${pack.pieces}-piece WhatsApp message`)}
  await page.locator('#service-select').selectOption('al');await page.locator('#request-quantity').fill('15');await page.locator('#request-notes').fill('Preciso para sexta-feira.');const al=decodeURIComponent(await page.locator('#request-whatsapp').getAttribute('href'));check(al.includes('15 kg')&&al.includes('2 €/kg')&&al.includes('sexta-feira'),`${width}: AL message includes quantity and note`);
  await page.locator('#service-select').selectOption('Cortinados');check((await page.locator('#message-preview').innerText()).includes('cortinados'),`${width}: textile service message`);
  check(!await page.locator('#request-al-field').isVisible(),`${width}: irrelevant AL input is hidden`);
  await page.locator('#request-notes').fill('');await page.locator('#service-select').selectOption('pack');await page.locator('#request-pack').selectOption('60');await page.locator('.pack-option[data-pieces="60"]').click();
  if(width<700){await page.locator('.menu-toggle').click();check(await page.locator('#mobile-menu').isVisible(),`${width}: mobile menu opens`);await page.locator('#mobile-menu a').first().click();check(!await page.locator('#mobile-menu').isVisible(),`${width}: mobile menu closes after selection`)}
- check(await page.locator('.footer .hours').innerText().then(t=>t.includes('10:00–12:30')&&t.includes('Encerrado')),`${width}: opening hours visible`);
+ check(await page.locator('.footer .hours').innerText().then(t=>t.includes('Grande Porto')&&t.includes('25 peças')),`${width}: pickup conditions visible`);
  check(await page.locator('a[href^="https://wa.me/"]').evaluateAll(a=>a.every(el=>{const u=new URL(el.href);return u.pathname==='/351923250845'&&u.searchParams.get('text')?.trim().length>0})),`${width}: every WhatsApp CTA has correct contact and message`);
  // Measure readable resting states, rather than sampling halfway through a dissolve.
  await page.waitForFunction(()=>{const summary=document.querySelector('#pack-summary');return !!summary&&getComputedStyle(summary).opacity==='1'&&summary.getAnimations().every(animation=>animation.playState==='finished')});
@@ -52,14 +52,14 @@ for(const width of [320,360,390,768,1440]){
 {
  const page=await browser.newPage({viewport:{width:1440,height:1000}});await page.goto('http://127.0.0.1:4173/?retorno=1',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.classList.contains('js'));
  const layout=await page.evaluate(()=>{const box=document.querySelector('.pack-options').getBoundingClientRect();const cards=[...document.querySelectorAll('.pack-option')].map(el=>el.getBoundingClientRect());const rows=[];for(const card of cards){if(!rows.some(top=>Math.abs(top-card.top)<8))rows.push(card.top)}return {columns:getComputedStyle(document.querySelector('.pack-options')).gridTemplateColumns.split(' ').length,rows:rows.length,trailing:Math.round(box.right-cards.at(-1).right)}});
- check(layout.columns===4&&layout.rows===1&&layout.trailing<24,'1440: four packs fill the row');await page.close();
+ check(layout.columns===3&&layout.rows===1&&layout.trailing<24,'1440: three packs fill the row');await page.close();
 }
 {
  const page=await browser.newPage({viewport:{width:390,height:900}});await page.goto('http://127.0.0.1:4173/?retorno=1',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.documentElement.classList.contains('js'));
  await page.locator('#request-notes').focus();await page.keyboard.press('Escape');check(await page.evaluate(()=>document.activeElement.id)==='request-notes','escape: closed menu keeps the request focused');
  await page.locator('.menu-toggle').click();check(await page.locator('#mobile-menu').isVisible(),'escape: menu can open');await page.keyboard.press('Escape');check(await page.locator('#mobile-menu').isHidden()&&await page.evaluate(()=>document.activeElement.classList.contains('menu-toggle')),'escape: open menu closes and returns focus');
  const layout=await page.evaluate(()=>{const box=document.querySelector('.pack-options').getBoundingClientRect();const cards=[...document.querySelectorAll('.pack-option')].map(el=>el.getBoundingClientRect());const rows=[];for(const card of cards){if(!rows.some(top=>Math.abs(top-card.top)<8))rows.push(card.top)}return {columns:getComputedStyle(document.querySelector('.pack-options')).gridTemplateColumns.split(' ').length,rows:rows.length,card:Math.round(cards[0].width),trailing:Math.round(box.right-cards.at(-1).right)}});
- check(layout.columns===4&&layout.rows===1&&layout.card>=56&&layout.trailing<24,'390: four packs sit side by side and stay easy to tap');await page.close();
+ check(layout.columns===3&&layout.rows===1&&layout.card>=56&&layout.trailing<24,'390: three packs sit side by side and stay easy to tap');await page.close();
 }
 {
  const page=await browser.newPage({viewport:{width:390,height:800}});await page.goto('http://127.0.0.1:4173/');const dock=page.locator('.dock');
